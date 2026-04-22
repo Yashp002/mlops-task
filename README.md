@@ -4,6 +4,8 @@ A minimal MLOps-style batch job that computes a rolling mean signal on OHLCV sto
 Deterministic (seeded), observable (structured logs), and Dockerized.
 
 ## Project Structure
+
+<pre>
 mlops-task/
 ├── run.py
 ├── config.yaml
@@ -12,6 +14,7 @@ mlops-task/
 ├── Dockerfile
 ├── metrics.json
 └── run.log
+</pre>
 
 
 ## Local Run
