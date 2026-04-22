@@ -4,44 +4,51 @@ A minimal MLOps-style batch job that computes a rolling mean signal on OHLCV sto
 Deterministic (seeded), observable (structured logs), and Dockerized.
 
 ## Project Structure
-
 mlops-task/
 ├── run.py
 ├── config.yaml
 ├── data.csv
 ├── requirements.txt
 ├── Dockerfile
-├── metrics.json   ← generated on run
-└── run.log        ← generated on run
+├── metrics.json
+└── run.log
+
 
 ## Local Run
 
+```bash
 pip install -r requirements.txt
-
 python run.py --input data.csv --config config.yaml --output metrics.json --log-file run.log
+```
 
 ## Docker Run
 
+```bash
 docker build -t mlops-task .
 docker run --rm mlops-task
+```
 
 ## Config
 
-seed: 42       # for reproducibility
-window: 5      # rolling mean window size
-version: "v1"  # pipeline version tag
+```yaml
+seed: 42      # for reproducibility
+window: 5     # rolling mean window size
+version: "v1" # pipeline version tag
+```
 
 ## Example metrics.json
 
+```json
 {
   "version": "v1",
   "rows_processed": 10000,
   "metric": "signal_rate",
-  "value": 0.499,
-  "latency_ms": 130,
+  "value": 0.4991,
+  "latency_ms": 84,
   "seed": 42,
   "status": "success"
 }
+```
 
 ## Design Decisions
 
